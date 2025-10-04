@@ -1,6 +1,5 @@
 import apiClient from "@/Services/api-client";
 import { CanceledError } from "axios";
-import { number } from "framer-motion";
 import { useEffect, useState } from "react";
 
 export interface Platform {
