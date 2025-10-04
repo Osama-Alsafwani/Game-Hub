@@ -1,11 +1,19 @@
 import apiClient from "@/Services/api-client";
 import { CanceledError } from "axios";
+import { number } from "framer-motion";
 import { useEffect, useState } from "react";
+
+export interface Platform {
+  id: number;
+  name: string;
+  slug: string;
+}
 
 export interface Game {
   id: number;
   name: string;
   background_image: string;
+  parent_platforms: { platform: Platform }[];
 }
 
 interface FetchGamesResponse {
