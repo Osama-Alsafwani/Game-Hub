@@ -1,20 +1,13 @@
 import useGernes, { Genre } from "@/hooks/useGernes";
 import getCroppedImageUrl from "@/Services/image-url";
-import {
-  Button,
-  HStack,
-  Image,
-  Link,
-  List,
-  Spinner,
-  Text,
-} from "@chakra-ui/react";
+import { Button, HStack, Image, Link, List, Spinner } from "@chakra-ui/react";
 
 interface Props {
   onSelectGerne: (genre: Genre) => void;
+  selectedGenre: Genre | null;
 }
 
-const GenreList = ({ onSelectGerne }: Props) => {
+const GenreList = ({ onSelectGerne, selectedGenre }: Props) => {
   const { data, isLoding, error } = useGernes();
 
   if (error) return null;
@@ -39,7 +32,11 @@ const GenreList = ({ onSelectGerne }: Props) => {
               outline="none"
               padding={0}
             >
-              <Link href="#" onClick={() => onSelectGerne(genre)}>
+              <Link
+                href="#"
+                onClick={() => onSelectGerne(genre)}
+                fontWeight={genre.id === selectedGenre?.id ? "bold" : "normal"}
+              >
                 {genre.name}
               </Link>
             </Button>
