@@ -1,9 +1,12 @@
 import useGernes from "@/hooks/useGernes";
 import getCroppedImageUrl from "@/Services/image-url";
-import { HStack, Image, List, Text } from "@chakra-ui/react";
+import { HStack, Image, List, Spinner, Text } from "@chakra-ui/react";
 
 const GenreList = () => {
-  const { data } = useGernes();
+  const { data, isLoding, error } = useGernes();
+
+  if (error) return null;
+  if (isLoding) return <Spinner />;
 
   return (
     <List.Root listStyle="none">
