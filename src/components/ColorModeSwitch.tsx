@@ -6,12 +6,12 @@ const ColorModeSwitch = () => {
 
   return (
     <HStack>
-      <Switch.Root onCheckedChange={toggleColorMode} colorPalette="teal">
+      <Switch.Root onCheckedChange={toggleColorMode} colorPalette="whiteAlpha">
         <Switch.HiddenInput />
         <Switch.Control>
           <Switch.Thumb />
           <Switch.Indicator fallback={<Icon as={FaSun} color="yellow.400" />}>
-            <Icon as={FaMoon} color="black" />
+            <Icon as={FaMoon} color="gray" />
           </Switch.Indicator>
         </Switch.Control>
         <Switch.Label>Dark Mode</Switch.Label>
