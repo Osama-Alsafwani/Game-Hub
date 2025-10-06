@@ -16,7 +16,13 @@ const SearchInput = ({ onSearch }: Props) => {
       }}
     >
       <InputGroup startElement={<BsSearch />}>
-        <Input ref={ref} borderRadius={20} placeholder="Search games..." />
+        <Input
+          ref={ref}
+          borderRadius={20}
+          placeholder="Search games..."
+          id="search-input"
+          name="search"
+        />
       </InputGroup>
     </form>
   );
