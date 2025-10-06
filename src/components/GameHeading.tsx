@@ -10,7 +10,14 @@ const GameHeading = ({ gameQuery }: Props) => {
    ${gameQuery.genre?.name || ""} Games`;
 
   return (
-    <Heading as="h1" marginY={6} fontSize="5xl">
+    <Heading
+      as="h1"
+      marginY={6}
+      fontSize={{ base: "2xl", md: "5xl" }}
+      wordBreak="break-word"
+      whiteSpace="normal"
+      textAlign="left"
+    >
       {heading}
     </Heading>
   );
