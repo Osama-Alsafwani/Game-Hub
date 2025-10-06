@@ -3,6 +3,7 @@ import { Card, Heading, HStack, Image } from "@chakra-ui/react";
 import PlatformIconList from "./PlatformIconList";
 import CriticScore from "./CriticScore";
 import getCroppedImageUrl from "@/Services/image-url";
+import Emogi from "./Emogi";
 
 interface Props {
   game: Game;
@@ -19,7 +20,10 @@ const GameCard = ({ game }: Props) => {
           />
           <CriticScore score={game.metacritic} />
         </HStack>
-        <Heading fontSize="lg">{game.name}</Heading>
+        <Heading fontSize="lg">
+          {game.name}
+          <Emogi rating={game.rating_top} />
+        </Heading>
       </Card.Body>
     </Card.Root>
   );
