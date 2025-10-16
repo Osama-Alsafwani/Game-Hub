@@ -1,4 +1,7 @@
+import { useQuery } from "@tanstack/react-query";
 import genres from "../data/genres";
+import apiClient from "@/Services/api-client";
+import { FetchResponse } from "./useData";
 
 export interface Genre {
   id: number;
@@ -6,6 +9,14 @@ export interface Genre {
   image_background: string;
 }
 
-const useGernes = () => ({ data: genres, isLoading: false, error: null });
+// const useGernes = () => ({ data: genres, isLoading: false, error: null });
+const useGernes = () =>
+  useQuery({
+    queryKey: ["genres"],
+    queryFn: () =>
+      apiClient.get<FetchResponse<Genre>>("/genres").then((res) => res.data),
+    staleTime: 24 * 60 * 60 * 1000, //24h
+    initialData: { count: genres.length, results: genres },
+  });
 
 export default useGernes;

@@ -23,7 +23,7 @@ const PlatformSelecter = ({ onSelectPlatform, selectedPlatform }: Props) => {
       <Portal>
         <Menu.Positioner>
           <Menu.Content maxH="200px" minW="10rem">
-            {data.map((platform) => (
+            {data?.results.map((platform) => (
               <Menu.Item
                 key={platform.id}
                 value={platform.name}
