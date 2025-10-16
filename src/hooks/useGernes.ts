@@ -1,7 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import genres from "../data/genres";
-import apiClient from "@/Services/api-client";
-import { FetchResponse } from "./useData";
+import apiClient, { FetchResponse } from "@/Services/api-client";
 
 export interface Genre {
   id: number;
