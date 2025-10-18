@@ -1,6 +1,7 @@
 import APIClint from "@/Services/api-client";
 import { useQuery } from "@tanstack/react-query";
 import platform from "../data/platforms";
+import ms from "ms";
 
 export interface Platform {
   id: number;
@@ -14,7 +15,7 @@ const usePlatforms = () =>
   useQuery({
     queryKey: ["platform"],
     queryFn: apiClient.getAll,
-    staleTime: 24 * 60 * 60 * 1000, //24h
+    staleTime: ms("24h"), //24h
     initialData: platform,
   });
 
