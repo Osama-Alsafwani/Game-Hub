@@ -3,7 +3,6 @@ import Navbar from "./components/Navbar";
 import GameGrid from "./components/GameGrid";
 import GenreList from "./components/GenreList";
 import { useState } from "react";
-import { Genre } from "./hooks/useGernes";
 import PlatformSelecter from "./components/PlatformSelecter";
 import { Platform } from "./hooks/usePlatforms";
 import SortSelector from "./components/SortSelector";
@@ -11,8 +10,8 @@ import "./index.css";
 import GameHeading from "./components/GameHeading";
 
 export interface GameQuery {
-  genre: Genre | null;
-  platform: Platform | null;
+  genreId?: number;
+  platformId?: number;
   sortOrder: string;
   searchText: string;
 }
@@ -41,8 +40,10 @@ function App() {
         </GridItem>
         <GridItem hideBelow="lg" area={"aside"} paddingX={5}>
           <GenreList
-            selectedGenre={gameQuery.genre}
-            onSelectGerne={(genre) => setGameQuery({ ...gameQuery, genre })}
+            selectedGenreId={gameQuery.genreId}
+            onSelectGerne={(genre) =>
+              setGameQuery({ ...gameQuery, genreId: genre.id })
+            }
           />
         </GridItem>
         <GridItem area={"main"}>
@@ -50,9 +51,9 @@ function App() {
             <GameHeading gameQuery={gameQuery} />
             <Flex spaceX={5} marginBottom={5}>
               <PlatformSelecter
-                selectedPlatform={gameQuery.platform}
+                selectedPlatformId={gameQuery.platformId}
                 onSelectPlatform={(platform) =>
-                  setGameQuery({ ...gameQuery, platform })
+                  setGameQuery({ ...gameQuery, platformId: platform.id })
                 }
               />
               <SortSelector

@@ -11,10 +11,10 @@ import {
 
 interface Props {
   onSelectGerne: (genre: Genre) => void;
-  selectedGenre: Genre | null;
+  selectedGenreId?: number;
 }
 
-const GenreList = ({ onSelectGerne, selectedGenre }: Props) => {
+const GenreList = ({ onSelectGerne, selectedGenreId }: Props) => {
   const { data, isLoading, error } = useGernes();
 
   if (error) return null;
@@ -46,7 +46,7 @@ const GenreList = ({ onSelectGerne, selectedGenre }: Props) => {
                 outline="none"
                 padding={0}
                 onClick={() => onSelectGerne(genre)}
-                fontWeight={genre.id === selectedGenre?.id ? "bold" : "normal"}
+                fontWeight={genre.id === selectedGenreId ? "bold" : "normal"}
               >
                 {genre.name}
               </Button>
