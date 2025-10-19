@@ -1,5 +1,6 @@
-import useGernes, { Genre } from "@/hooks/useGernes";
+import useGernes from "@/hooks/useGernes";
 import getCroppedImageUrl from "@/Services/image-url";
+import useGameQueryStore from "@/store";
 import {
   Button,
   Heading,
@@ -9,13 +10,11 @@ import {
   Spinner,
 } from "@chakra-ui/react";
 
-interface Props {
-  onSelectGerne: (genre: Genre) => void;
-  selectedGenreId?: number;
-}
-
-const GenreList = ({ onSelectGerne, selectedGenreId }: Props) => {
+const GenreList = () => {
   const { data, isLoading, error } = useGernes();
+
+  const selectedGenreId = useGameQueryStore((s) => s.gameQuery.genreId);
+  const setSelectedGenreId = useGameQueryStore((s) => s.setGenreId);
 
   if (error) return null;
   if (isLoading) return <Spinner />;
@@ -45,7 +44,7 @@ const GenreList = ({ onSelectGerne, selectedGenreId }: Props) => {
                 justifyContent="flex-start"
                 outline="none"
                 padding={0}
-                onClick={() => onSelectGerne(genre)}
+                onClick={() => setSelectedGenreId(genre.id)}
                 fontWeight={genre.id === selectedGenreId ? "bold" : "normal"}
               >
                 {genre.name}
