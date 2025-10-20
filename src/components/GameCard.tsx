@@ -4,6 +4,7 @@ import PlatformIconList from "./PlatformIconList";
 import CriticScore from "./CriticScore";
 import getCroppedImageUrl from "@/Services/image-url";
 import Emogi from "./Emogi";
+import { Link } from "react-router-dom";
 
 interface Props {
   game: Game;
@@ -21,7 +22,7 @@ const GameCard = ({ game }: Props) => {
           <CriticScore score={game.metacritic} />
         </HStack>
         <Heading fontSize="lg">
-          {game.name}
+          <Link to={"/games/" + game.slug}>{game.name}</Link>
           <Emogi rating={game.rating_top} />
         </Heading>
       </Card.Body>
