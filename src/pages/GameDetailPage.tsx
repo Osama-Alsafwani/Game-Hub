@@ -1,4 +1,5 @@
 import Expandable from "@/components/Expandable";
+import GameAttributes from "@/components/GameAttributes";
 import useGame from "@/hooks/useGame";
 import { Heading, Spinner } from "@chakra-ui/react";
 import { useParams } from "react-router-dom";
@@ -14,6 +15,7 @@ const GameDetailPage = () => {
     <>
       <Heading>{game.name}</Heading>
       <Expandable>{game.description_raw}</Expandable>
+      <GameAttributes game={game} />
     </>
   );
 };
