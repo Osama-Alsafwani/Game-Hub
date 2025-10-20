@@ -2,7 +2,7 @@ import APIClint from "@/Services/api-client";
 import { useQuery } from "@tanstack/react-query";
 import platform from "../data/platforms";
 import ms from "ms";
-import { Platform } from "@/entities/Platform";
+import Platform from "@/entities/Platform";
 
 const apiClient = new APIClint<Platform>("/platforms/lists/parents");
 

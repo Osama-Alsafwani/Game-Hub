@@ -1,4 +1,4 @@
-import { Trailer } from "@/entities/Trailer";
+import Trailer from "@/entities/Trailer";
 import APIClint from "@/Services/api-client";
 import { useQuery } from "@tanstack/react-query";
 

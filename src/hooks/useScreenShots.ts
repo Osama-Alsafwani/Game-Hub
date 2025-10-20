@@ -1,4 +1,4 @@
-import { ScreenShot } from "@/entities/ScreenShot";
+import ScreenShot from "@/entities/ScreenShot";
 import APIClint from "@/Services/api-client";
 import { useQuery } from "@tanstack/react-query";
 
