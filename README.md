@@ -1,54 +1,70 @@
-# React + TypeScript + Vite
+# Game Hub
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A lightweight React + TypeScript app for browsing and discovering games. Uses a remote games API via a typed API client, client-side query/state management, and a component-based UI built with Chakra UI.
 
-Currently, two official plugins are available:
+## Key features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Infinite game listing with TanStack React Query
+- Filter/sort/search via a Zustand query store
+- Typed API client and domain entities (Game, Platform)
+- Responsive UI with Chakra UI and react-icons for platform icons
+- Safe icon rendering (guards against missing icons)
 
-## Expanding the ESLint configuration
+## Tech stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- React + TypeScript
+- Vite (dev server on port 5173)
+- Chakra UI
+- TanStack React Query
+- Zustand (store)
+- react-icons
+- ms (stale times)
+- Custom API client (src/Services/api-client)
 
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
-```
+## Quick start (Linux)
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+1. Install and run the app:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+   ```bash
+   npm install
+   npm run dev
+   ```
 
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
-```
+2. Build and preview:
+
+   ```bash
+   npm run build
+   npm run preview
+   ```
+
+## Environment
+
+The API client reads a base URL / auth configuration from your environment or a service file. Provide your API endpoint and any auth tokens as environment variables (e.g. VITE_API_URL, VITE_AUTH_TOKEN) or update the API client in src/Services/api-client.
+
+## Project layout (important files)
+
+- src/hooks — custom hooks (useGames, usePlatforms, etc.)
+- src/components — UI components (PlatformIconList, others)
+- src/entities — typed domain models (Game, Platform)
+- src/Services — API client and fetch types
+- src/store — Zustand global state for filters/queries
+
+## Notes & troubleshooting
+
+If you see a Chakra error like "No valid child found" when rendering icons, ensure the value passed to Icon's `as` prop is a valid React component. Use guarded lookups or normalize slugs (this project already includes guards in PlatformIconList).
+
+If your backend is moving away from third-party cookies, prefer token-based auth (Authorization header) or server-side sessions rather than relying on third-party cookies.
+
+## Contributing
+
+- Open an issue for bugs or feature requests.
+- Create PRs against main with concise descriptions and tests where applicable.
+
+## License
+
+MIT.
+
+### Links
+
+- Solution URL: [GitHub Solution](https://github.com/Osama-Alsafwani/Game-Hub)
+- Live Site URL: [Live Demo](https://osama-alsafwani.github.io/game-hub/)
