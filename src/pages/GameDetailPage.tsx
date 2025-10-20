@@ -1,5 +1,6 @@
 import Expandable from "@/components/Expandable";
 import GameAttributes from "@/components/GameAttributes";
+import GameScreenShots from "@/components/GameScreenShots";
 import GameTrailer from "@/components/GameTrailer";
 import useGame from "@/hooks/useGame";
 import { Heading, Spinner } from "@chakra-ui/react";
@@ -18,6 +19,7 @@ const GameDetailPage = () => {
       <Expandable>{game.description_raw}</Expandable>
       <GameAttributes game={game} />
       <GameTrailer gameId={game.id} />
+      <GameScreenShots gameId={game.id} />
     </>
   );
 };
