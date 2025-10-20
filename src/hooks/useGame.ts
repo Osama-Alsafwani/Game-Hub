@@ -1,6 +1,6 @@
 import APIClint from "@/Services/api-client";
 import { useQuery } from "@tanstack/react-query";
-import { Game } from "./useGames";
+import { Game } from "../entities/Game";
 
 const apiClient = new APIClint<Game>("/games");
 
