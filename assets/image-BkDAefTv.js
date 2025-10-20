@@ -1,0 +1,1 @@
+import{e as r,j as c,q as i,a1 as m}from"./index-D3SSWdMY.js";const f=r.forwardRef(function(a,s){const{align:t,fit:e="cover",...o}=a;return c.jsx(i.img,{ref:s,objectFit:e,objectPosition:t,className:m("chakra-image",a.className),...o})});export{f as I};

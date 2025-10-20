@@ -1,0 +1,1 @@
+import{j as r,B as t,O as s}from"./index-D3SSWdMY.js";import{N as o}from"./Navbar-uJRhXRc1.js";import"./index-JqRxnJEl.js";import"./image-BkDAefTv.js";const i=()=>r.jsxs(r.Fragment,{children:[r.jsx(o,{}),r.jsx(t,{children:r.jsx(s,{})})]});export{i as default};
